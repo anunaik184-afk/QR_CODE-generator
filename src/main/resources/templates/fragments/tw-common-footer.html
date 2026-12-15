@@ -1,0 +1,49 @@
+<footer th:fragment="tw-common-footer" class="qr-footer">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+            <div class="lg:col-span-1">
+                <div class="flex items-center gap-2 mb-3">
+                    <div class="w-7 h-7 rounded-lg bg-gradient-purple-blue flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-purple-500/30">
+                        QR
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tight text-white">QR <span class="text-transparent bg-clip-text bg-gradient-purple-blue">Generator</span></span>
+                </div>
+                <p class="text-sm text-slate-400 max-w-xs leading-relaxed">
+                    Create, customize and download high-quality QR codes in seconds. Fast, simple and built for everyone.
+                </p>
+            </div>
+            <div>
+                <h3 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Generate</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="/qr-code-url" class="text-slate-400 hover:text-purple-400 transition-colors">URL</a></li>
+                    <li><a href="/qr-code-text" class="text-slate-400 hover:text-purple-400 transition-colors">TEXT</a></li>
+                    <li><a href="/qr-code-email" class="text-slate-400 hover:text-purple-400 transition-colors">Email</a></li>
+                    <li><a href="/qr-code-phone" class="text-slate-400 hover:text-purple-400 transition-colors">Phone</a></li>
+                    <li><a href="/qr-code-sms" class="text-slate-400 hover:text-purple-400 transition-colors">SMS</a></li>
+                    <li><a href="/qr-code-videocall" class="text-slate-400 hover:text-purple-400 transition-colors">Video Call</a></li>
+                    <li><a href="/qr-code-event" class="text-slate-400 hover:text-purple-400 transition-colors">Event</a></li>
+                    <li><a href="/qr-code-vcard" class="text-slate-400 hover:text-purple-400 transition-colors">Smart Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Company</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="/index" class="text-slate-400 hover:text-purple-400 transition-colors">Home</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Legal</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="text-slate-400 hover:text-purple-400 transition-colors">Privacy</a></li>
+                    <li><a href="#" class="text-slate-400 hover:text-purple-400 transition-colors">Terms</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+            <span>© 2026 QR Generator. All rights reserved.</span>
+            <div class="flex items-center gap-4">
+                <span>Made with <span class="text-rose-500">♥</span> using Spring Boot &amp; Thymeleaf</span>
+            </div>
+        </div>
+    </div>
+</footer>

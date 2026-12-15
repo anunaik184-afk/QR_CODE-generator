@@ -1,0 +1,96 @@
+﻿<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/tw-common-head :: tw-common-head}"></head>
+<body class="bg-blue-200 qr-page">
+<div th:replace="~{fragments/tw-common-header :: tw-common-header}"></div>
+
+<section class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div th:replace="~{fragments/common-messages :: common-messages}"></div>
+
+    <div class="qr-card qr-form-card fade-in">
+        <div class="qr-card-body">
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 rounded-xl bg-gradient-purple-blue flex items-center justify-center text-white font-bold text-xl mx-auto mb-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                </div>
+                <h2 class="text-2xl font-bold text-navy mb-2">Smart Contact QR Code</h2>
+                <p class="text-slate-600">Create a QR code with contact information.</p>
+            </div>
+
+            <form id="qrCodeVCard" method="POST" th:action="@{/process/vcard}" th:object="${qrCodeVCard}" class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="qr-label required" for="name">First Name</label>
+                        <input autofocus class="qr-input" form="qrCodeVCard" id="name" name="name" required th:field="*{name}" placeholder="John"/>
+                    </div>
+                    <div>
+                        <label class="qr-label required" for="lastname">Last Name</label>
+                        <input class="qr-input" form="qrCodeVCard" id="lastname" name="lastname" required th:field="*{lastname}" placeholder="Doe"/>
+                    </div>
+                </div>
+                <div>
+                    <label class="qr-label" for="organisation">Organisation</label>
+                    <input class="qr-input" form="qrCodeVCard" id="organisation" name="organisation" th:field="*{organisation}" placeholder="Acme Inc."/>
+                </div>
+                <div>
+                    <label class="qr-label" for="title">Title</label>
+                    <input class="qr-input" form="qrCodeVCard" id="title" name="title" th:field="*{title}" placeholder="Software Engineer"/>
+                </div>
+                <div>
+                    <label class="qr-label" for="email1">Email</label>
+                    <input class="qr-input" form="qrCodeVCard" id="email1" name="email1" th:field="*{email1}" placeholder="john@example.com"/>
+                </div>
+                <div>
+                    <label class="qr-label" for="phone1">Phone</label>
+                    <input class="qr-input" form="qrCodeVCard" id="phone1" name="phone1" th:field="*{phone1}" placeholder="+1 555 123 4567"/>
+                </div>
+                <div>
+                    <label class="qr-label" for="phone1Type">Phone Type</label>
+                    <select class="qr-input" id="phone1Type" name="phone1Type" form="qrCodeVCard">
+                        <option selected>WORK</option>
+                        <option>HOME</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="qr-label" for="adress1Street">Street</label>
+                    <input class="qr-input" form="qrCodeVCard" id="adress1Street" name="adress1Street" th:field="*{adress1Street}" placeholder="123 Main St"/>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="qr-label" for="adress1Locality">Locality</label>
+                        <input class="qr-input" form="qrCodeVCard" id="adress1Locality" name="adress1Locality" th:field="*{adress1Locality}" placeholder="Springfield"/>
+                    </div>
+                    <div>
+                        <label class="qr-label" for="adress1Region">Region</label>
+                        <input class="qr-input" form="qrCodeVCard" id="adress1Region" name="adress1Region" th:field="*{adress1Region}" placeholder="IL"/>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="qr-label" for="adress1PostalCode">Postal Code</label>
+                        <input class="qr-input" form="qrCodeVCard" id="adress1PostalCode" name="adress1PostalCode" th:field="*{adress1PostalCode}" placeholder="62701"/>
+                    </div>
+                    <div>
+                        <label class="qr-label" for="adress1Country">Country</label>
+                        <input class="qr-input" form="qrCodeVCard" id="adress1Country" name="adress1Country" th:field="*{adress1Country}" placeholder="USA"/>
+                    </div>
+                </div>
+                <div>
+                    <label class="qr-label" for="adress1Type">Address Type</label>
+                    <select class="qr-input" id="adress1Type" name="adress1Type" form="qrCodeVCard">
+                        <option selected>WORK</option>
+                        <option>HOME</option>
+                    </select>
+                </div>
+                <button class="qr-btn qr-btn-primary w-full" type="submit">Generate QR Code</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="mt-8 text-center"><a href="/" class="text-slate-300 hover:text-purple-300 transition-colors">&larr; Back to QR Generator</a></div>
+</section>
+
+<div th:replace="~{fragments/tw-common-footer :: tw-common-footer}"></div>
+<div th:replace="~{fragments/tw-common-bottom :: tw-common-bottom}"></div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<div th:fragment="tw-common-bottom">
+  <script>
+    /* Mobile navigation toggle (no external dependency required) */
+    (function () {
+      var toggle = document.querySelector('[data-collapse-toggle]');
+      if (!toggle) return;
+      var targetId = toggle.getAttribute('data-collapse-toggle');
+      var menu = document.getElementById(targetId);
+      if (!menu) return;
+      toggle.addEventListener('click', function () {
+        var isHidden = menu.classList.toggle('hidden');
+        toggle.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+      });
+      menu.addEventListener('click', function (event) {
+        if (event.target.closest('a')) {
+          menu.classList.add('hidden');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</div>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/tw-common-head :: tw-common-head}"></head>
+<body class="bg-blue-200 qr-page">
+<div th:replace="~{fragments/tw-common-header :: tw-common-header}"></div>
+
+<div class="qr-result-wrap fade-in">
+    <div th:replace="~{fragments/common-messages :: common-messages}"></div>
+
+    <div class="qr-card qr-result-card">
+        <span class="qr-result-badge">QR Code Ready</span>
+        <h2 class="text-2xl font-bold text-gradient mb-2">Your QR Code</h2>
+        <p class="text-slate-600 mb-6">Scan the code below with your device, or download it as a PNG image.</p>
+
+        <div class="qr-result-image-box">
+            <img th:if="${image != null}" th:attr="src=@{${image}}" alt="Generated QR Code" id="qrCodeImage"/>
+        </div>
+
+        <div th:if="${encodedText != null}" class="qr-encoded-text" th:text="${encodedText}"></div>
+
+        <a th:if="${image != null}" class="qr-btn qr-btn-download qr-download-btn" id="downloadBtn"
+           th:attr="href=@{${image}}" download="my-qr-code.png" aria-disabled="true">
+            <svg class="qr-btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            Download QR Code
+        </a>
+
+        <div class="mt-6">
+            <a href="/qr-code-url" class="text-purple-600 hover:text-purple-800 transition-colors font-medium">&larr; Create Another QR Code</a>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/tw-common-footer :: tw-common-footer}"></div>
+<div th:replace="~{fragments/tw-common-bottom :: tw-common-bottom}"></div>
+
+<script>
+    /* Download the actual backend-generated PNG (data:image/png;base64,... in #qrCodeImage)
+       as my-qr-code.png. The button stays disabled/hidden-state until a valid image exists. */
+    (function () {
+        var btn = document.getElementById('downloadBtn');
+        var img = document.getElementById('qrCodeImage');
+        if (!btn || !img) return;
+
+        function enable() {
+            if (img.src && img.naturalWidth > 0) {
+                btn.classList.add('qr-download-enabled');
+                btn.removeAttribute('aria-disabled');
+            }
+        }
+        if (img.complete && img.naturalWidth > 0) {
+            enable();
+        } else {
+            img.addEventListener('load', enable);
+        }
+        if (img.src.indexOf('data:image/png') === 0) {
+            /* Data URI was supplied by the backend; enable even if load fired before this script. */
+            enable();
+        }
+
+        btn.addEventListener('click', function (event) {
+            var src = img.src;
+            if (!src || btn.getAttribute('aria-disabled') === 'true') {
+                event.preventDefault();
+                return;
+            }
+            /* Prefer a Blob download of the exact generated PNG bytes (works in all modern browsers). */
+            if (window.fetch && window.URL && URL.createObjectURL) {
+                event.preventDefault();
+                fetch(src).then(function (res) { return res.blob(); }).then(function (blob) {
+                    var url = URL.createObjectURL(blob);
+                    var link = document.createElement('a');
+                    link.href = url;
+                    link.download = 'my-qr-code.png';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+                }).catch(function () {
+                    /* Fallback: plain anchor download of the data URI */
+                    var link = document.createElement('a');
+                    link.href = src;
+                    link.download = 'my-qr-code.png';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                });
+            }
+        });
+    })();
+</script>
+</body>
+</html>

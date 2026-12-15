@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/tw-common-head :: tw-common-head}"></head>
+<body class="bg-blue-200 qr-page">
+<div th:replace="~{fragments/tw-common-header :: tw-common-header}"></div>
+
+<section class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div th:replace="~{fragments/common-messages :: common-messages}"></div>
+
+    <div class="qr-card qr-form-card fade-in">
+        <div class="qr-card-body">
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 rounded-xl bg-gradient-green-teal flex items-center justify-center text-white font-bold text-xl mx-auto mb-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                </div>
+                <h2 class="text-2xl font-bold text-navy mb-2">Video Call QR Code</h2>
+                <p class="text-slate-600">Create a QR code for a video meeting link (Google Meet, Zoom, Teams, etc.).</p>
+            </div>
+
+            <div class="mb-4 p-4 bg-green-50 border border-green-200 rounded-lg text-sm text-green-800">
+                <p class="font-medium mb-1">How to create a Google Meet link on Android:</p>
+                <ol class="list-decimal list-inside space-y-1">
+                    <li>Open the <strong>Google Meet</strong> app on your Android phone</li>
+                    <li>Tap <strong>New meeting</strong></li>
+                    <li>Select <strong>Create a meeting for later</strong> or <strong>Start an instant meeting</strong></li>
+                    <li>Tap the <strong>Share</strong> icon and choose <strong>Copy link</strong></li>
+                    <li>Paste the copied link below</li>
+                </ol>
+            </div>
+
+            <div class="mb-4 p-4 bg-blue-50 border border-blue-200 rounded-lg text-sm text-blue-800">
+                <p class="font-medium mb-1">Supported platforms:</p>
+                <ul class="list-disc list-inside space-y-1">
+                    <li>Google Meet (<code>meet.google.com</code>)</li>
+                    <li>Zoom (<code>zoom.us</code>, <code>zoom.com</code>)</li>
+                    <li>Microsoft Teams (<code>teams.microsoft.com</code>, <code>teams.live.com</code>)</li>
+                    <li>Webex (<code>webex.com</code>)</li>
+                    <li>Jitsi Meet (<code>meet.jit.si</code>)</li>
+                    <li>Other valid HTTPS meeting URLs</li>
+                </ul>
+            </div>
+
+            <form id="qrCodeVideoCall" method="POST" th:action="@{/process/videocall}" th:object="${qrCodeVideoCall}" class="space-y-4">
+                <div>
+                    <label class="qr-label required" for="meetingUrl">Video Meeting URL</label>
+                    <input autofocus class="qr-input" form="qrCodeVideoCall" id="meetingUrl" name="meetingUrl" required th:field="*{meetingUrl}" placeholder="https://meet.google.com/abc-defg-hij"/>
+                    <p class="qr-hint">Paste a video meeting URL from Google Meet, Zoom, Teams, or other platforms.</p>
+                </div>
+                <button class="qr-btn qr-btn-primary w-full" type="submit">Generate QR Code</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="mt-8 text-center"><a href="/" class="text-slate-300 hover:text-purple-300 transition-colors">&larr; Back to QR Generator</a></div>
+</section>
+
+<div th:replace="~{fragments/tw-common-footer :: tw-common-footer}"></div>
+<div th:replace="~{fragments/tw-common-bottom :: tw-common-bottom}"></div>
+</body>
+</html>

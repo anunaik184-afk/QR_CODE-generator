@@ -1,0 +1,48 @@
+<header th:fragment="tw-common-header" class="qr-navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-xl bg-gradient-purple-blue flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-purple-500/30">
+                    QR
+                </div>
+                <a href="/index" class="flex items-center gap-1 nav-logo">
+                    <span class="text-xl font-extrabold tracking-tight">QR <span class="text-transparent bg-clip-text bg-gradient-purple-blue">Generator</span></span>
+                </a>
+            </div>
+            <div class="hidden lg:flex items-center gap-1">
+                <a href="/index" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors">Home</a>
+                <a href="/qr-code-url" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors">URL</a>
+                <a href="/qr-code-text" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors">TEXT</a>
+                <a href="/qr-code-email" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors">Email</a>
+                <a href="/qr-code-phone" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors">Phone</a>
+                <a href="/qr-code-sms" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors">SMS</a>
+                <a href="/qr-code-videocall" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors">Video Call</a>
+                <a href="/qr-code-event" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors">Event</a>
+                <a href="/qr-code-vcard" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors">Smart Contact</a>
+            </div>
+            <button data-collapse-toggle="qr-navbar-mobile" type="button"
+                    class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm rounded-lg lg:hidden hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/10"
+                    aria-controls="qr-navbar-mobile" aria-expanded="false" aria-label="Open main menu">
+                <span class="sr-only">Open main menu</span>
+                <svg class="w-5 h-5 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
+                     viewBox="0 0 17 14">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M1 1h15M1 7h15M1 13h15"/>
+                </svg>
+            </button>
+        </div>
+        <div class="hidden lg:hidden border border-white/10 bg-white/5 rounded-xl mt-3 overflow-hidden" id="qr-navbar-mobile">
+            <div class="px-4 pb-3 space-y-1">
+                <a href="/index" class="block px-3 py-2 text-sm font-medium rounded-lg text-white bg-white/10">Home</a>
+                <a href="/qr-code-url" class="block px-3 py-2 text-sm font-medium rounded-lg text-cyan-300 hover:bg-white/5 hover:text-white transition-colors">URL</a>
+                <a href="/qr-code-text" class="block px-3 py-2 text-sm font-medium rounded-lg text-cyan-300 hover:bg-white/5 hover:text-white transition-colors">TEXT</a>
+                <a href="/qr-code-email" class="block px-3 py-2 text-sm font-medium rounded-lg text-cyan-300 hover:bg-white/5 hover:text-white transition-colors">Email</a>
+                <a href="/qr-code-phone" class="block px-3 py-2 text-sm font-medium rounded-lg text-cyan-300 hover:bg-white/5 hover:text-white transition-colors">Phone</a>
+                <a href="/qr-code-sms" class="block px-3 py-2 text-sm font-medium rounded-lg text-cyan-300 hover:bg-white/5 hover:text-white transition-colors">SMS</a>
+                <a href="/qr-code-videocall" class="block px-3 py-2 text-sm font-medium rounded-lg text-cyan-300 hover:bg-white/5 hover:text-white transition-colors">Video Call</a>
+                <a href="/qr-code-event" class="block px-3 py-2 text-sm font-medium rounded-lg text-cyan-300 hover:bg-white/5 hover:text-white transition-colors">Event</a>
+                <a href="/qr-code-vcard" class="block px-3 py-2 text-sm font-medium rounded-lg text-cyan-300 hover:bg-white/5 hover:text-white transition-colors">Smart Contact</a>
+            </div>
+        </div>
+    </div>
+</header>

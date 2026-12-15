@@ -1,0 +1,40 @@
+﻿<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/tw-common-head :: tw-common-head}"></head>
+<body class="bg-blue-200 qr-page">
+<div th:replace="~{fragments/tw-common-header :: tw-common-header}"></div>
+
+<section class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div th:replace="~{fragments/common-messages :: common-messages}"></div>
+
+    <div class="qr-card qr-form-card fade-in">
+        <div class="qr-card-body">
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 rounded-xl bg-gradient-purple-blue flex items-center justify-center text-white font-bold text-xl mx-auto mb-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </div>
+                <h2 class="text-2xl font-bold text-navy mb-2">SMS QR Code</h2>
+                <p class="text-slate-600">Create a QR code that sends an SMS message.</p>
+            </div>
+
+            <form id="qrCodeSms" method="POST" th:action="@{/process/sms}" th:object="${qrCodeSms}" class="space-y-4">
+                <div>
+                    <label class="qr-label required" for="phone">Phone Number</label>
+                    <input autofocus class="qr-input" form="qrCodeSms" id="phone" name="phone" required th:field="*{phone}" placeholder="+1 555 123 4567"/>
+                </div>
+                <div>
+                    <label class="qr-label" for="messageToBeEncoded">Message</label>
+                    <input class="qr-input" form="qrCodeSms" id="messageToBeEncoded" name="messageToBeEncoded" th:field="*{messageToBeEncoded}" placeholder="Your message here"/>
+                </div>
+                <button class="qr-btn qr-btn-primary w-full" type="submit">Generate QR Code</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="mt-8 text-center"><a href="/" class="text-slate-300 hover:text-purple-300 transition-colors">&larr; Back to QR Generator</a></div>
+</section>
+
+<div th:replace="~{fragments/tw-common-footer :: tw-common-footer}"></div>
+<div th:replace="~{fragments/tw-common-bottom :: tw-common-bottom}"></div>
+</body>
+</html>
